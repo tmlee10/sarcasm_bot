@@ -1,7 +1,7 @@
 # CPU inference only. Training and the legacy TensorFlow path are not installed.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.13.0+cpu
-transformers==5.10.0
+transformers==5.10.2
 safetensors==0.6.2
 numpy==2.2.6
 fastapi==0.115.12
