@@ -1,8 +1,48 @@
 # StARCASM
 
-The current source includes transformer inference. For the hosted demonstration, follow [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md). The trained model is distributed separately; the repository alone is not a complete deployment.
+StARCASM is a FastAPI application for studying sarcasm in written messages. It pairs a transformer classifier with an optional conversational interface.
 
-The local/desktop instructions below describe earlier delivery workflows.
+## Research use
+
+How much context does a classifier need to recognize sarcasm? Try a sentence such as “Perfect timing” on its own, then add a description of a missed train. Use `POST /analyze` to compare the label, score, decision state and context flag. Record the exact wording, model version and threshold so another researcher can repeat the comparison.
+
+A prediction estimates how the model interprets a message. The writer's intent may still be unclear. Use fictional examples in shared demonstrations and keep participant data out of issues and pull requests.
+
+## Local setup
+
+For a Linux CPU environment with Python 3.12, run these commands from the repository root.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-render.txt pytest httpx pandas scikit-learn
+```
+
+## Testing
+
+```bash
+python -m pytest tests -q
+```
+
+The test suite checks application behavior. Evaluating sarcasm detection accuracy requires a labeled dataset and the trained model.
+
+## Run the classifier locally
+
+Obtain the evaluated model from the project team. Place the weights, configuration, matching tokenizer and threshold metadata directly in `models/transformer_model/`. See the [model packaging and hosted deployment guide](RENDER_DEPLOYMENT.md) for the file list. The trained weights are distributed separately.
+
+```bash
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+Open [the local interface](http://127.0.0.1:8000/) or [API documentation](http://127.0.0.1:8000/docs). Keep this development server on localhost. Hosted demos use `python -m deploy.start` for access control.
+
+## Community contributions
+
+Open an issue with a fictional example, the expected interpretation and the actual output. Include the model version if known. For a code change, create a branch in your fork, add a regression test and submit a pull request with the test results. Exclude credentials, model archives, feedback files and participant records.
+
+## Earlier desktop builds
+
+The remaining notes describe the older BiLSTM and Windows delivery workflow.
 
 # Sarcasm Detection Chatbot — Milestone 2 Pass 3
 
