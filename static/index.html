@@ -9,17 +9,45 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="https://research3.org/assets/research3-icon.svg">
     <link rel="stylesheet" href="style.css?v=20261125-ui2">
+<style id="r3-home-css">
+#r3-home{display:block;box-sizing:border-box;width:100%;margin:0;padding:0;background:#fff;color:#1a2031;border-bottom:1px solid #dfe3e9;text-align:left}
+#r3-home a{display:block;text-decoration:none;color:#394585;background:white;padding:0;margin:0;border:0;border-radius:0;box-shadow:none}
+#r3-home .r3-go,#r3-home .r3-id{display:flex;align-items:center;box-sizing:border-box;padding:0 max(18px,calc((100% - 1116px)/2));gap:10px}
+#r3-home .r3-go{min-height:44px;font:700 12px/1.35 ui-monospace,Consolas,"Liberation Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #e1e4ea}
+#r3-home .r3-id{height:60px;background:#f9faf8;color:#191c26;font:600 26px/1 Georgia,"Times New Roman",serif;letter-spacing:-.6px;text-transform:none}
+#r3-home .r3-id svg{display:block;width:42px;height:42px;flex:none;margin:0;position:static}
+#r3-home .r3-id b{font:inherit;border-left:1px solid #dfe3e9;padding-left:11px}
+#r3-home a:hover .r3-go,#r3-home a:focus-visible .r3-go{text-decoration:underline;text-underline-offset:3px;background:#f2f5fc}
+#r3-home a:focus-visible{outline:3px solid #314392;outline-offset:-3px}
+@media print{#r3-home{display:none}}
+#r3-home{position:relative;flex:none;grid-column:1/-1}
+
+
+body:has(> #r3-home){display:block;margin:0;padding:0;height:auto;overflow-y:auto}
+body > main.app-shell{margin:20px auto;width:min(calc(100% - 40px),1180px)}
+#r3-note{margin:0;padding:8px 16px;text-align:center;color:#374462;background:#eef2f8;font:13px/1.45 system-ui,sans-serif}
+@media(max-width:960px){body > main.app-shell{margin:14px auto;width:calc(100% - 28px)}}
+@media(max-width:520px){
+ body main.app-shell,body main.shell{grid-template-columns:minmax(0,1fr)}
+ body main.shell{padding:12px}
+ body main.shell .sidebar{padding:14px}
+ body main.shell .actions{flex-wrap:wrap}
+ body main.shell .threshold-card>div{grid-template-columns:52px 42px minmax(0,1fr)}
+ body main.shell .status-grid,body main.shell .threshold-card{overflow-wrap:anywhere;padding:9px}
+ body main.app-shell .intro-panel,body main.app-shell .chat-container{min-width:0;overflow-wrap:anywhere}
+}
+</style>
 </head>
 <body>
+<div id="r3-home"><a href="https://research3.org/" aria-label="Return to Research3.org"><span class="r3-go">← RETURN TO RESEARCH3.ORG</span><span aria-hidden="true" class="r3-id"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="42" height="42" aria-hidden="true"><path fill="#364080" d="M7 7 16 2l8 4.6v12l-5-2.9V9.6L16 8l-9 5.1Z"/><path fill="#476d70" d="m26 13 4 2.3v11L23 30l-13-7.5 5-2.9 8 4.6 3-1.7Z"/><path fill="#313970" d="M16.5 10.6v5.8L8 21.3v3.5l5.5 3.2-4 2.3L2 26v-7Z"/></svg><b>Research3</b></span></a></div>
+<p id="r3-note">Use fictional examples only. Leave out personal details and medical records. Chat text may be sent to an external provider.</p>
+
     <main class="app-shell">
         <section class="intro-panel" aria-label="Project overview and live model inspector">
             <div class="intro-topline">
                 <div class="topline-left">
                     <span class="eyebrow">Research demo</span>
-                    <a id="research3-home" class="research3-link" href="https://research3.org/" aria-label="Back to Research3 home">
-                        <img class="r3-icon" src="https://research3.org/assets/research3-icon.svg" alt="" width="18" height="18">
-                        <span>Research3</span>
-                    </a>
+
                 </div>
                 <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">☀</button>
             </div>
